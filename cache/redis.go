@@ -3,6 +3,7 @@ package cache
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/redis/go-redis/v9"
 )
@@ -20,5 +21,5 @@ func Get(key string) (string, error) {
 }
 func Set(key, value string) error {
 	fmt.Println(key, value, "===========")
-	return Rdb.Set(context.Background(), key, value, 0).Err()
+	return Rdb.Set(context.Background(), key, value, 7*24*time.Hour).Err()
 }

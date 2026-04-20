@@ -1,8 +1,9 @@
 package main
 
 import (
-	"github.com/gin-gonic/gin"
 	"go-rag/route"
+
+	"github.com/gin-gonic/gin"
 )
 
 func main() {
