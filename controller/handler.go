@@ -21,7 +21,8 @@ func InsertHandler(c *gin.Context) {
 		return
 	}
 	//err := rag.Insert(req.Content)
-	err := service.Insert(req.Content)
+	//err := service.Insert(req.Content)
+	err := service.InsertWithChunk(req.Content)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return

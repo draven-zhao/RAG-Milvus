@@ -1,10 +1,12 @@
 package service
 
 import (
+	"go-rag/cache"
 	"go-rag/embedding"
 	"go-rag/llm"
 	"go-rag/milvus"
 	"go-rag/splitter"
+	"go-rag/utils"
 )
 
 // Insert 文档写入（支持chunk）
@@ -32,4 +34,25 @@ func Ask(query string) (string, error) {
 		context += rereranked[i] + "\n"
 	}
 	return llm.Generate(query, context)
+}
+func InsertWithChunk(content string) error {
+	chunks := splitter.SplitText(content, 300)
+	for _, chunk := range chunks {
+		hash := utils.Hash(chunk)
+		// 查重
+		_, err2 := cache.Get("hash:" + hash)
+		if err2 == nil {
+			continue // 已存在
+		}
+		vec, err := embedding.GetEmbedding(chunk)
+		if err != nil {
+			return err
+		}
+		if err = milvus.Insert(vec, chunk); err != nil {
+			return err
+		}
+		// 写入去重缓存
+		cache.Set("hash:"+hash, "1")
+	}
+	return nil
 }
