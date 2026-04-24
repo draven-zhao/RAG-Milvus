@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"go-rag/cache"
 	"io"
 	"net/http"
 	"os"
@@ -33,12 +32,12 @@ type ContentItem struct {
 
 func GetEmbedding(text string) ([]float32, error) {
 	// 1 查缓存
-	value, err := cache.Get(text)
-	if err == nil {
-		var vec []float32
-		json.Unmarshal([]byte(value), &vec)
-		return vec, nil
-	}
+	//value, err := cache.Get(text)
+	//if err == nil {
+	//	var vec []float32
+	//	json.Unmarshal([]byte(value), &vec)
+	//	return vec, nil
+	//}
 	// 实际改成env模式
 	apiKey := os.Getenv("OPENROUTER_APIKEY")
 	url := "https://openrouter.ai/api/v1/embeddings"
@@ -78,7 +77,6 @@ func GetEmbedding(text string) ([]float32, error) {
 	if err != nil {
 		return nil, fmt.Errorf("读取响应失败: %w", err)
 	}
-
 	// 解析响应
 	var embeddingResp EmbeddingResponse
 	if err = json.Unmarshal(body, &embeddingResp); err != nil {
@@ -92,8 +90,8 @@ func GetEmbedding(text string) ([]float32, error) {
 		return nil, fmt.Errorf("响应中无嵌入数据")
 	}
 	// 写缓存
-	bytes, _ := json.Marshal(embeddingResp.Data[0].Embedding)
-	cache.Set(text, string(bytes))
+	//bytes, _ := json.Marshal(embeddingResp.Data[0].Embedding)
+	//cache.Set(text, string(bytes))
 	// 返回结果
 	return embeddingResp.Data[0].Embedding, nil
 }

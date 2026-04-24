@@ -12,6 +12,9 @@ type Conf struct {
 		Addr string `yaml:"addr"`
 		Dim  int    `yaml:"dim"`
 	} `yaml:"milvus"`
+	PrometheusUrl struct {
+		DcosAddr string `yaml:"dcosAddr"`
+	} `yaml:"prometheusUrl"`
 }
 
 func Init() *Conf {
